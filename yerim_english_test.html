@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>예림이들을 위한 영어 테스트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F7F5F0;--surface:#FDFCFA;--surface2:#EFECE5;
+  --border:#DDD9CF;--border-dark:#C5BFB0;
+  --text:#1A1814;--text2:#6A6358;--text3:#9E9789;
+  --accent:#1B3D6E;--accent-light:#EAF0F8;--accent-mid:#2456A4;
+  --green:#1A4D35;--green-light:#E8F2EC;
+  --amber:#6B4A0E;--amber-light:#FBF3E0;
+  --rose:#6B1F3A;--rose-light:#F5E8EE;
+  --red:#8B2424;--red-light:#FAE8E8;
+  --vocab:#1B3D6E;--vocab-l:#EAF0F8;
+  --reading:#1A4D35;--reading-l:#E8F2EC;
+  --grammar:#6B4A0E;--grammar-l:#FBF3E0;
+  --inference:#6B1F3A;--inference-l:#F5E8EE;
+  --r:10px;--rl:16px
+}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.65}
+
+/* ── screens ── */
+.screen{display:none;min-height:100vh}
+.screen.active{display:flex;flex-direction:column}
+
+/* ═══════════════ LOGIN ═══════════════ */
+#screen-login{align-items:center;justify-content:flex-start;padding:3rem 1.5rem;background:var(--bg)}
+
+.login-wrap{width:100%;max-width:480px;margin:0 auto}
+
+.login-eyebrow{display:flex;align-items:center;gap:8px;margin-bottom:1.4rem}
+.login-dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.login-eyebrow-text{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+
+.login-title{font-family:'Playfair Display',serif;font-size:36px;font-weight:600;line-height:1.15;color:var(--text);margin-bottom:.5rem}
+.login-title em{font-style:italic;color:var(--accent)}
+.login-sub{font-size:13.5px;color:var(--text2);margin-bottom:2rem;line-height:1.6}
+
+/* Warning box */
+.warn-box{border:1.5px solid #C5392B;border-radius:var(--r);background:#FFF5F4;padding:1rem 1.2rem;margin-bottom:2rem}
+.warn-box-title{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#C5392B;margin-bottom:.5rem}
+.warn-box-icon{width:18px;height:18px;border-radius:50%;background:#C5392B;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+.warn-box-body{font-size:12.5px;color:#8B2424;line-height:1.65}
+.warn-box-body strong{font-weight:700}
+
+.test-pills{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:2rem}
+.pill{font-size:11.5px;padding:5px 11px;border-radius:999px;background:var(--surface2);color:var(--text2);border:1px solid var(--border)}
+.pill.accent{background:var(--accent-light);color:var(--accent);border-color:rgba(27,61,110,.2)}
+
+.form-group{margin-bottom:1.1rem}
+.form-group label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text2);margin-bottom:5px}
+.form-group input{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:var(--r);font-family:'Noto Sans KR',sans-serif;font-size:15px;background:var(--surface);color:var(--text);outline:none;transition:border-color .2s,box-shadow .2s}
+.form-group input:focus{border-color:var(--accent-mid);box-shadow:0 0 0 3px rgba(27,61,110,.1)}
+.form-group input.err{border-color:var(--red)}
+.form-hint{font-size:11px;color:var(--text3);margin-top:3px}
+.form-error{font-size:12px;color:var(--red);margin-top:3px;display:none}
+
+.agree-row{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid var(--border-dark);border-radius:var(--r);background:var(--surface);margin-bottom:1.2rem;cursor:pointer}
+.agree-row input[type=checkbox]{width:16px;height:16px;flex-shrink:0;margin-top:2px;accent-color:var(--accent);cursor:pointer}
+.agree-row-text{font-size:13px;color:var(--text2);line-height:1.5}
+.agree-row-text strong{color:var(--text)}
+
+.btn-primary{width:100%;padding:13px;background:var(--accent);color:#fff;border:none;border-radius:var(--r);font-family:'Noto Sans KR',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s,transform .1s;letter-spacing:.02em}
+.btn-primary:hover{background:var(--accent-mid)}
+.btn-primary:active{transform:scale(.98)}
+.btn-primary:disabled{opacity:.4;cursor:not-allowed}
+
+.login-footer{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);text-align:center}
+.admin-link{font-size:12px;color:var(--text3);cursor:pointer;background:none;border:none;font-family:inherit;text-decoration:underline;text-underline-offset:3px}
+.admin-link:hover{color:var(--text2)}
+
+/* ═══════════════ ADMIN LOGIN ═══════════════ */
+#screen-admin-login{align-items:center;justify-content:center;padding:2rem;background:#111009}
+.admin-login-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--rl);padding:2.5rem;width:100%;max-width:360px;animation:fadeUp .4s ease}
+.admin-login-title{font-family:'Playfair Display',serif;font-size:24px;color:rgba(255,255,255,.9);margin-bottom:.3rem}
+.admin-login-sub{font-size:13px;color:rgba(255,255,255,.35);margin-bottom:2rem}
+.admin-login-card .form-group label{color:rgba(255,255,255,.45)}
+.admin-login-card .form-group input{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:rgba(255,255,255,.9)}
+.admin-login-card .form-group input:focus{border-color:rgba(255,255,255,.3);box-shadow:0 0 0 3px rgba(255,255,255,.05)}
+.admin-login-card .btn-primary{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.9)}
+.admin-login-card .btn-primary:hover{background:rgba(255,255,255,.16)}
+.back-link{display:block;text-align:center;margin-top:1.5rem;font-size:12px;color:rgba(255,255,255,.3);cursor:pointer;background:none;border:none;font-family:inherit}
+.back-link:hover{color:rgba(255,255,255,.55)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══════════════ TEST ═══════════════ */
+#screen-test{background:var(--bg)}
+
+.test-topbar{position:sticky;top:0;z-index:100;background:rgba(247,245,240,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:0 1.5rem}
+.topbar-inner{max-width:800px;margin:0 auto;display:flex;align-items:center;gap:12px;height:56px}
+.topbar-logo{font-family:'Playfair Display',serif;font-size:15px;color:var(--accent);flex-shrink:0}
+.topbar-sep{width:1px;height:18px;background:var(--border);flex-shrink:0}
+.topbar-student{font-size:12.5px;color:var(--text2);flex-shrink:0}
+.topbar-prog{flex:1;display:flex;align-items:center;gap:9px}
+.prog-track{flex:1;height:3px;background:var(--border);border-radius:999px;overflow:hidden}
+.prog-fill{height:100%;background:var(--accent-mid);border-radius:999px;transition:width .4s ease}
+.prog-text{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--text2);white-space:nowrap}
+.timer{font-family:'JetBrains Mono',monospace;font-size:13.5px;font-weight:500;color:var(--text);background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:5px 12px;flex-shrink:0}
+.timer.warn{color:var(--red);border-color:var(--red);background:var(--red-light)}
+
+.test-main{max-width:800px;margin:0 auto;padding:2rem 1.5rem 5rem}
+
+.section-break{display:flex;align-items:center;gap:10px;margin:2.5rem 0 1.2rem}
+.section-break:first-child{margin-top:0}
+.sec-chip{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border-radius:999px;white-space:nowrap}
+.sec-chip.vocab{background:var(--vocab-l);color:var(--vocab)}
+.sec-chip.reading{background:var(--reading-l);color:var(--reading)}
+.sec-chip.grammar{background:var(--grammar-l);color:var(--grammar)}
+.sec-chip.inference{background:var(--inference-l);color:var(--inference)}
+.sec-line{flex:1;height:1px;background:var(--border)}
+.sec-count{font-size:11px;color:var(--text3);white-space:nowrap}
+
+.qcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:1.4rem 1.5rem;margin-bottom:10px;transition:border-color .2s}
+.qcard.answered{border-color:var(--border-dark)}
+
+.qh{display:flex;align-items:flex-start;gap:11px;margin-bottom:10px}
+.qnum{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;flex-shrink:0;font-family:'JetBrains Mono',monospace;margin-top:1px}
+.qnum.vocab{background:var(--vocab-l);color:var(--vocab)}
+.qnum.reading{background:var(--reading-l);color:var(--reading)}
+.qnum.grammar{background:var(--grammar-l);color:var(--grammar)}
+.qnum.inference{background:var(--inference-l);color:var(--inference)}
+.qtext{font-size:14px;color:var(--text);line-height:1.7;flex:1}
+
+.qpassage{font-size:13.5px;color:var(--text2);background:var(--bg);border-left:3px solid var(--border-dark);border-radius:0 var(--r) var(--r) 0;padding:11px 14px;margin:9px 0;line-height:1.8}
+.qpassage em{font-style:italic}
+.qpassage strong{color:var(--text);font-weight:600;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+
+/* 학평 스타일 밑줄 강조 */
+.qpassage .ul1{text-decoration:underline}
+.qpassage .blank{display:inline-block;min-width:56px;border-bottom:2px solid var(--text);text-align:center;margin:0 3px;color:transparent;font-size:10px}
+.blank-hint{font-size:10px;color:var(--text3);margin-left:2px}
+
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:11px}
+.opt{display:flex;align-items:flex-start;gap:9px;padding:9px 13px;border:1px solid var(--border);border-radius:var(--r);cursor:pointer;transition:background .15s,border-color .15s;background:var(--bg)}
+.opt:hover{background:var(--surface2);border-color:var(--border-dark)}
+.opt.sel{background:var(--accent-light);border-color:var(--accent-mid)}
+.opt.correct{background:#EBF7EB;border-color:#4CAF50}
+.opt.wrong{background:var(--red-light);border-color:var(--red)}
+.opt-mark{width:23px;height:23px;border-radius:50%;border:1.5px solid var(--border-dark);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;color:var(--text2);font-family:'JetBrains Mono',monospace;transition:all .15s}
+.opt.sel .opt-mark{border-color:var(--accent);background:var(--accent);color:#fff}
+.opt.correct .opt-mark{border-color:#2E7D32;background:#2E7D32;color:#fff}
+.opt.wrong .opt-mark{border-color:var(--red);background:var(--red);color:#fff}
+.opt-text{font-size:13.5px;color:var(--text);line-height:1.55}
+
+.submit-bar{position:sticky;bottom:0;background:rgba(247,245,240,.95);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:.9rem 1.5rem}
+.submit-inner{max-width:800px;margin:0 auto;display:flex;align-items:center;gap:1rem}
+.submit-hint{font-size:13px;color:var(--text2);flex:1}
+.btn-submit{padding:11px 30px;background:var(--accent);color:#fff;border:none;border-radius:var(--r);font-family:'Noto Sans KR',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s;white-space:nowrap}
+.btn-submit:hover{background:var(--accent-mid)}
+.btn-submit:disabled{opacity:.4;cursor:not-allowed}
+
+/* ═══════════════ RESULT ═══════════════ */
+#screen-result{background:var(--bg);align-items:stretch}
+
+.result-hero{background:var(--accent);padding:2.5rem 1.5rem 2rem}
+.result-hero-inner{max-width:800px;margin:0 auto}
+.result-eyebrow{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:5px}
+.result-headline{font-family:'Playfair Display',serif;font-size:30px;font-weight:600;color:#fff;line-height:1.2;margin-bottom:1.5rem}
+.result-score-row{display:flex;align-items:flex-end;gap:2.5rem;flex-wrap:wrap}
+.result-big{font-family:'JetBrains Mono',monospace;font-size:60px;font-weight:500;color:#fff;line-height:1}
+.result-big span{font-size:22px;opacity:.5;margin-left:3px}
+.result-grade{display:inline-block;padding:6px 18px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);color:#fff;margin-bottom:5px}
+.result-ts{font-size:11.5px;color:rgba(255,255,255,.4);font-family:'JetBrains Mono',monospace}
+
+.result-body{max-width:800px;margin:0 auto;padding:2rem 1.5rem 4rem}
+.r-sec-title{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text2);margin:2rem 0 .9rem;padding-bottom:7px;border-bottom:1px solid var(--border)}
+
+.part-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:1.5rem}
+.part-card{border-radius:var(--rl);padding:1rem;text-align:center}
+.part-card.vocab{background:var(--vocab-l)}
+.part-card.reading{background:var(--reading-l)}
+.part-card.grammar{background:var(--grammar-l)}
+.part-card.inference{background:var(--inference-l)}
+.part-name{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px}
+.part-card.vocab .part-name{color:var(--vocab)}
+.part-card.reading .part-name{color:var(--reading)}
+.part-card.grammar .part-name{color:var(--grammar)}
+.part-card.inference .part-name{color:var(--inference)}
+.part-score{font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:500}
+.part-card.vocab .part-score{color:var(--vocab)}
+.part-card.reading .part-score{color:var(--reading)}
+.part-card.grammar .part-score{color:var(--grammar)}
+.part-card.inference .part-score{color:var(--inference)}
+.part-pct{font-size:11px;opacity:.65;margin-top:1px}
+
+.barchart{margin-bottom:1.5rem}
+.brow{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.blabel{width:48px;font-size:12px;color:var(--text2);text-align:right;flex-shrink:0;font-weight:500}
+.btrack{flex:1;height:20px;background:var(--surface2);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+.bfill{height:100%;border-radius:999px;transition:width 1s ease}
+.bfill.vocab{background:var(--vocab)}
+.bfill.reading{background:var(--reading)}
+.bfill.grammar{background:var(--grammar)}
+.bfill.inference{background:var(--inference)}
+.bpct{width:38px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:var(--text)}
+
+.fb-grid{display:grid;gap:10px;margin-bottom:1.5rem}
+.fbcard{border-radius:var(--r);padding:.9rem 1.1rem;border:1px solid transparent}
+.fbcard.strength{background:var(--green-light);border-color:#C0D9C8}
+.fbcard.weakness{background:var(--red-light);border-color:#D9C0C0}
+.fbcard.neutral{background:var(--surface2);border-color:var(--border)}
+.fb-tag{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.fbcard.strength .fb-tag{color:var(--green)}
+.fbcard.weakness .fb-tag{color:var(--red)}
+.fbcard.neutral .fb-tag{color:var(--text2)}
+.fb-text{font-size:13px;line-height:1.65;color:var(--text)}
+
+.review-list{display:flex;flex-direction:column;gap:9px}
+.rev-item{border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.rev-head{display:flex;align-items:center;gap:9px;padding:9px 13px;cursor:pointer;background:var(--surface);transition:background .15s}
+.rev-head:hover{background:var(--surface2)}
+.rev-badge{width:21px;height:21px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.rev-ok{background:#EBF7EB;color:#2E7D32}
+.rev-ng{background:var(--red-light);color:var(--red)}
+.rev-qt{font-size:13px;color:var(--text);flex:1}
+.rev-arrow{font-size:13px;color:var(--text3);transition:transform .2s}
+.rev-arrow.open{transform:rotate(180deg)}
+.rev-body{display:none;padding:11px 13px;background:var(--bg);border-top:1px solid var(--border)}
+.rev-body.open{display:block}
+
+.result-actions{display:flex;gap:9px;margin-top:2rem;flex-wrap:wrap}
+.btn-sec{padding:10px 20px;background:transparent;color:var(--text2);border:1px solid var(--border-dark);border-radius:var(--r);font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:background .15s}
+.btn-sec:hover{background:var(--surface2);color:var(--text)}
+
+/* ═══════════════ ADMIN ═══════════════ */
+#screen-admin{background:var(--bg);align-items:stretch}
+.admin-bar{background:#111009;padding:0 1.5rem;position:sticky;top:0;z-index:100}
+.admin-bar-inner{max-width:1150px;margin:0 auto;display:flex;align-items:center;height:52px;gap:10px}
+.admin-logo{font-family:'Playfair Display',serif;font-size:15px;color:rgba(255,255,255,.85)}
+.admin-badge2{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.1);padding:3px 9px;border-radius:999px;color:rgba(255,255,255,.55)}
+.admin-acts{margin-left:auto;display:flex;gap:7px;align-items:center}
+.btn-adm{padding:6px 13px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);border-radius:var(--r);color:rgba(255,255,255,.75);font-size:12px;font-family:'Noto Sans KR',sans-serif;font-weight:500;cursor:pointer;transition:background .15s}
+.btn-adm:hover{background:rgba(255,255,255,.15)}
+
+.admin-body{max-width:1150px;margin:0 auto;padding:2rem 1.5rem 4rem;width:100%}
+.admin-sec-title{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text2);margin:2rem 0 .9rem;padding-bottom:7px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:9px}
+.cnt-badge{background:var(--surface2);border:1px solid var(--border);border-radius:999px;font-size:10.5px;padding:1px 9px;color:var(--text2);font-weight:500}
+
+.stat-row{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:1.5rem}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:1rem}
+.stat-label{font-size:10.5px;color:var(--text2);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.stat-val{font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:500;color:var(--text)}
+.stat-sub{font-size:11px;color:var(--text3);margin-top:1px}
+
+.class-part-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:1.5rem}
+.cp-card{border:1px solid var(--border);border-radius:var(--r);padding:11px;background:var(--surface);text-align:center}
+.cp-name{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text2);margin-bottom:5px}
+.cp-avg{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:500;color:var(--text)}
+.cp-sub{font-size:10.5px;color:var(--text3);margin-top:1px}
+
+.filter-row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:.9rem}
+.filter-input{padding:8px 12px;border:1px solid var(--border);border-radius:var(--r);font-family:'Noto Sans KR',sans-serif;font-size:13px;background:var(--surface);color:var(--text);outline:none;transition:border-color .2s}
+.filter-input:focus{border-color:var(--accent-mid)}
+.sort-btn{padding:7px 13px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:500;cursor:pointer;color:var(--text2);transition:background .15s,color .15s}
+.sort-btn.active{background:var(--accent-light);border-color:rgba(27,61,110,.3);color:var(--accent)}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--rl);background:var(--surface)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{padding:9px 13px;text-align:left;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text2);background:var(--surface2);border-bottom:1px solid var(--border);white-space:nowrap}
+.tbl td{padding:10px 13px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:var(--bg)}
+.chip{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:500;padding:3px 10px;border-radius:999px}
+.chip-hi{background:#EBF7EB;color:#2E7D32}
+.chip-mi{background:var(--amber-light);color:var(--amber)}
+.chip-lo{background:var(--red-light);color:var(--red)}
+.mini-s{display:inline-block;width:21px;height:21px;border-radius:50%;text-align:center;line-height:21px;font-size:11px;font-weight:700;font-family:'JetBrains Mono',monospace}
+.mv{background:var(--vocab-l);color:var(--vocab)}
+.mr{background:var(--reading-l);color:var(--reading)}
+.mg{background:var(--grammar-l);color:var(--grammar)}
+.mi{background:var(--inference-l);color:var(--inference)}
+
+.detail-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:1.5rem;margin-top:1.5rem;display:none}
+.detail-panel.open{display:block}
+.det-head{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.det-av{width:42px;height:42px;border-radius:50%;background:var(--accent-light);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;color:var(--accent);flex-shrink:0}
+.det-name{font-size:17px;font-weight:700;color:var(--text)}
+.det-meta{font-size:12px;color:var(--text2);margin-top:2px}
+.det-close{margin-left:auto;background:none;border:1px solid var(--border);border-radius:var(--r);padding:6px 13px;font-size:12px;color:var(--text2);cursor:pointer;font-family:'Noto Sans KR',sans-serif}
+.det-close:hover{background:var(--surface2)}
+.det-fb{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;font-size:13px;line-height:1.75;color:var(--text);margin-top:.9rem}
+
+.empty-state{text-align:center;padding:4rem 2rem;color:var(--text2)}
+.empty-icon{font-size:44px;margin-bottom:.9rem}
+.empty-title{font-size:16px;font-weight:500;margin-bottom:5px;color:var(--text)}
+.empty-sub{font-size:13px}
+
+/* violation modal */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;align-items:center;justify-content:center;padding:1.5rem}
+.modal-overlay.show{display:flex}
+.modal-box{background:var(--surface);border-radius:var(--rl);padding:2rem;max-width:400px;width:100%;border:2px solid var(--red);animation:fadeUp .3s ease}
+.modal-icon{font-size:36px;margin-bottom:.8rem}
+.modal-title{font-size:18px;font-weight:700;color:var(--red);margin-bottom:.5rem}
+.modal-body{font-size:13.5px;color:var(--text2);line-height:1.65;margin-bottom:1.5rem}
+.modal-btn{width:100%;padding:11px;background:var(--red);color:#fff;border:none;border-radius:var(--r);font-family:'Noto Sans KR',sans-serif;font-size:14px;font-weight:700;cursor:pointer}
+
+@media(max-width:600px){
+  .part-grid,.class-part-grid{grid-template-columns:repeat(2,1fr)}
+  .stat-row{grid-template-columns:repeat(2,1fr)}
+  .topbar-student{display:none}
+  .login-wrap{padding:0}
+  .login-title{font-size:28px}
+}
+@media print{
+  .test-topbar,.submit-bar,.result-actions,.admin-bar,.no-print{display:none!important}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ VIOLATION MODAL ══ -->
+<div class="modal-overlay" id="viol-modal">
+  <div class="modal-box">
+    <div class="modal-icon">🚨</div>
+    <div class="modal-title">부정행위 감지</div>
+    <div class="modal-body">
+      테스트 진행 중 <strong>다른 탭 또는 창으로 이동</strong>이 감지되었습니다.<br><br>
+      안내에 따라 해당 응시는 <strong style="color:var(--red)">0점으로 자동 처리</strong>됩니다. 선생님께 문의하세요.
+    </div>
+    <button class="modal-btn" onclick="handleViolation()">확인 (0점 처리)</button>
+  </div>
+</div>
+
+<!-- ══ SCREEN: LOGIN ══ -->
+<div id="screen-login" class="screen active">
+  <div class="login-wrap">
+    <div class="login-eyebrow">
+      <div class="login-dot"></div>
+      <div class="login-eyebrow-text">영어 진단 테스트</div>
+    </div>
+    <h1 class="login-title"><em>예림이들</em>만을<br>위한 영어 테스트</h1>
+    <p class="login-sub">어휘 · 독해 · 어법 · 추론 영역을 종합적으로 평가합니다.</p>
+
+    <div class="warn-box">
+      <div class="warn-box-title">
+        <div class="warn-box-icon">!</div>
+        테스트 응시 주의사항 — 반드시 읽고 동의해야 시작됩니다
+      </div>
+      <div class="warn-box-body">
+        ① 테스트 진행 중 <strong>다른 탭, 다른 창, 또는 다른 앱으로 이동하는 행위는 엄격히 금지</strong>됩니다.<br>
+        ② 이탈이 감지되는 즉시 <strong>자동으로 0점 처리</strong>되며, 결과는 선생님께 전송됩니다.<br>
+        ③ 시험 시작 후에는 새로고침하거나 브라우저를 닫지 마세요.<br>
+        ④ 검색, 번역기, 사전 등 외부 도움 자료 사용은 <strong>절대 금지</strong>입니다.
+      </div>
+    </div>
+
+    <div class="test-pills">
+      <span class="pill accent">📝 25문항</span>
+      <span class="pill accent">⏱ 35분</span>
+      <span class="pill">어휘 5문항</span>
+      <span class="pill">독해 7문항</span>
+      <span class="pill">어법 7문항</span>
+      <span class="pill">추론 6문항</span>
+    </div>
+
+    <div class="form-group">
+      <label>학번</label>
+      <input type="text" id="inp-id" placeholder="예: 10101" maxlength="10" inputmode="numeric">
+      <p class="form-hint">학년반번호 5자리 이상 숫자 (예: 10101)</p>
+      <p class="form-error" id="err-id">학번을 5자리 이상 숫자로 입력해 주세요.</p>
+    </div>
+    <div class="form-group">
+      <label>이름</label>
+      <input type="text" id="inp-name" placeholder="홍길동">
+      <p class="form-error" id="err-name">이름을 입력해 주세요.</p>
+    </div>
+
+    <label class="agree-row" for="agree-chk">
+      <input type="checkbox" id="agree-chk">
+      <span class="agree-row-text"><strong>위 주의사항을 모두 읽었으며</strong>, 다른 탭·창 이탈 시 0점 처리됨에 동의합니다.</span>
+    </label>
+
+    <button class="btn-primary" id="btn-start" onclick="startTest()">테스트 시작하기 →</button>
+
+    <div class="login-footer">
+      <button class="admin-link" onclick="goAdminLogin()">교사용 관리 페이지</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN: ADMIN LOGIN ══ -->
+<div id="screen-admin-login" class="screen">
+  <div class="admin-login-card">
+    <div class="admin-login-title">교사용 관리 페이지</div>
+    <p class="admin-login-sub">관리자 비밀번호를 입력하세요</p>
+    <div class="form-group">
+      <label>비밀번호</label>
+      <input type="password" id="adm-pw" placeholder="••••••••" onkeydown="if(event.key==='Enter')checkAdminPw()">
+      <p class="form-error" id="err-adm">비밀번호가 맞지 않습니다.</p>
+    </div>
+    <button class="btn-primary" onclick="checkAdminPw()">입장하기</button>
+    <button class="back-link" onclick="goScreen('screen-login')">← 학생 로그인으로 돌아가기</button>
+  </div>
+</div>
+
+<!-- ══ SCREEN: TEST ══ -->
+<div id="screen-test" class="screen">
+  <div class="test-topbar no-print">
+    <div class="topbar-inner">
+      <div class="topbar-logo">예림 영어</div>
+      <div class="topbar-sep"></div>
+      <div class="topbar-student" id="tb-student"></div>
+      <div class="topbar-prog">
+        <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+        <div class="prog-text" id="prog-text">0 / 25</div>
+      </div>
+      <div class="timer" id="timer">35:00</div>
+    </div>
+  </div>
+  <div class="test-main" id="test-main"></div>
+  <div class="submit-bar no-print">
+    <div class="submit-inner">
+      <div class="submit-hint" id="sub-hint">문항에 답변해 주세요.</div>
+      <button class="btn-submit" id="btn-submit" onclick="submitTest()">채점하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN: RESULT ══ -->
+<div id="screen-result" class="screen">
+  <div class="result-hero">
+    <div class="result-hero-inner">
+      <div class="result-eyebrow" id="r-eyebrow"></div>
+      <div class="result-headline" id="r-headline"></div>
+      <div class="result-score-row">
+        <div>
+          <div class="result-big" id="r-total">0<span>/ 100</span></div>
+          <div class="result-ts" id="r-date"></div>
+        </div>
+        <div><div class="result-grade" id="r-grade"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="result-body">
+    <div class="r-sec-title">파트별 점수</div>
+    <div class="part-grid" id="r-part-grid"></div>
+    <div class="r-sec-title">파트별 성취도</div>
+    <div class="barchart" id="r-bar"></div>
+    <div class="r-sec-title">개별 피드백</div>
+    <div class="fb-grid" id="r-fb"></div>
+    <div class="r-sec-title">문항별 검토</div>
+    <div class="review-list" id="r-review"></div>
+    <div class="result-actions no-print">
+      <button class="btn-primary" style="width:auto;padding:11px 24px" onclick="goScreen('screen-login')">처음으로</button>
+      <button class="btn-sec" onclick="window.print()">결과 인쇄</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN: ADMIN ══ -->
+<div id="screen-admin" class="screen">
+  <div class="admin-bar no-print">
+    <div class="admin-bar-inner">
+      <div class="admin-logo">예림 영어 테스트</div>
+      <div class="admin-badge2">교사용 관리</div>
+      <div class="admin-acts">
+        <button class="btn-adm" onclick="exportCSV()">CSV 내보내기</button>
+        <button class="btn-adm" onclick="clearAll()">데이터 초기화</button>
+        <button class="btn-adm" onclick="goScreen('screen-login')">← 나가기</button>
+      </div>
+    </div>
+  </div>
+  <div class="admin-body"><div id="adm-content"></div></div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════
+   CONFIG
+═══════════════════════════════════════════════════ */
+const ADMIN_PW = '6672';
+const TOTAL_Q = 25;
+const TIME_SEC = 35 * 60;
+
+/* ═══════════════════════════════════════════════════
+   QUESTIONS  (25문항 — 학평 수준 반영)
+   sections: vocab(5) reading(7) grammar(7) inference(6)
+═══════════════════════════════════════════════════ */
+const QUESTIONS = [
+/* ─── VOCAB 1~5 ─── */
+{s:'vocab',id:1,
+ text:'다음 빈칸에 들어갈 말로 가장 적절한 것은?',
+ passage:'Many companies are now trying to _____ their environmental impact by using less plastic and more recycled materials.',
+ opts:['reduce','increase','ignore','celebrate'],ans:0},
+
+{s:'vocab',id:2,
+ text:'밑줄 친 단어의 의미와 가장 가까운 것은?',
+ passage:'The scientist\'s <strong>remarkable</strong> discovery changed our understanding of how the brain works.',
+ opts:['ordinary','outstanding','terrible','uncertain'],ans:1},
+
+{s:'vocab',id:3,
+ text:'다음 빈칸에 들어갈 말로 가장 적절한 것은?',
+ passage:'After months of hard work, she finally felt a sense of _____ when she received the scholarship letter.',
+ opts:['guilt','boredom','achievement','disappointment'],ans:2},
+
+{s:'vocab',id:4,
+ text:'다음 단어의 영영 풀이로 가장 알맞은 것은?<br><em style="font-style:italic;color:var(--accent)">sustainable</em>',
+ opts:[
+   'able to continue over a long period without harming the environment',
+   'happening only once in a person\'s lifetime',
+   'relating to the production of large amounts of energy',
+   'designed to make something look more attractive'
+ ],ans:0},
+
+{s:'vocab',id:5,
+ text:'밑줄 친 부분과 의미가 <u>반대</u>인 것은?',
+ passage:'The new policy was meant to <strong>promote</strong> healthy eating habits among teenagers.',
+ opts:['encourage','support','discourage','develop'],ans:2},
+
+/* ─── READING 6~12 ─── */
+{s:'reading',id:6,
+ text:'다음 글의 목적으로 가장 알맞은 것은?',
+ passage:'Dear Students,<br>Our school will hold a book fair next Friday in the gym. You can buy books at low prices. There will also be free bookmarks for everyone. Please come and enjoy reading!<br><br>— The Library Club',
+ opts:[
+   '도서관 이용 규칙을 안내하려고',
+   '학교 도서 박람회 참여를 알리려고',
+   '책 반납 기한을 연장하려고',
+   '독서 감상문 대회를 홍보하려고'
+ ],ans:1},
+
+{s:'reading',id:7,
+ text:'다음 글에 드러난 Sora의 심경으로 가장 알맞은 것은?',
+ passage:'Sora had worked very hard for the school singing contest. But when she stood on the stage, she forgot the words to her song. She could feel her face turning red. She wanted to run away and hide.',
+ opts:[
+   'excited and proud',
+   'bored and tired',
+   'embarrassed and upset',
+   'calm and happy'
+ ],ans:2},
+
+{s:'reading',id:8,
+ text:'다음 글의 주제로 가장 알맞은 것은?',
+ passage:'Many young people volunteer in their communities. They help at hospitals, clean up parks, and teach younger children. Volunteering helps others, but it also helps the volunteers. They feel good about themselves and learn useful skills like teamwork.',
+ opts:[
+   'ways to find a part-time job',
+   'the benefits of volunteering for young people',
+   'how to join a sports team',
+   'the importance of studying hard'
+ ],ans:1},
+
+{s:'reading',id:9,
+ text:'다음 글의 요지로 가장 알맞은 것은?',
+ passage:'Thomas Edison failed many times before he invented the light bulb. Each time he failed, he learned something new. He never gave up. His story shows us that making mistakes is part of learning, and success comes to those who keep trying.',
+ opts:[
+   '발명에는 많은 돈이 필요하다.',
+   '실패를 두려워하지 않고 계속 도전하는 것이 중요하다.',
+   '팀워크가 성공의 가장 중요한 요소이다.',
+   '공부를 열심히 하면 누구나 발명가가 될 수 있다.'
+ ],ans:1},
+
+{s:'reading',id:10,
+ text:'다음 글의 빈칸에 들어갈 말로 가장 알맞은 것은?',
+ passage:'Spending too much time on smartphones can be bad for your health. It can hurt your eyes and make it hard to sleep at night. Doctors say that teenagers should _____ their screen time and spend more time outdoors.',
+ opts:['increase','enjoy','limit','record'],ans:2},
+
+{s:'reading',id:11,
+ text:'다음 글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 알맞은 곳은?',
+ passage:'<em>"However, it also has some disadvantages."</em><br><br>① The internet is a very useful tool in our daily lives. ② We can find information quickly and talk to people far away. ③ For example, some people spend too much time online and stop exercising. ④ Still, most people agree that the internet makes life more convenient.',
+ opts:['①','②','③','④'],ans:1},
+
+{s:'reading',id:12,
+ text:'다음 글의 내용과 일치하지 않는 것은?',
+ passage:'The school festival will be held on May 20th. Students can enjoy food, games, and music. The festival starts at 10 a.m. and ends at 5 p.m. Each class will have a booth. Tickets cost 2,000 won and can be bought at the school office.',
+ opts:[
+   '축제는 5월 20일에 열린다.',
+   '축제는 오전 10시에 시작한다.',
+   '입장권은 학교 매점에서 살 수 있다.',
+   '각 반은 부스를 운영한다.'
+ ],ans:2},
+
+/* ─── GRAMMAR 13~19 ─── */
+{s:'grammar',id:13,
+ text:'다음 빈칸에 들어갈 말로 가장 알맞은 것은?<br><small style="color:var(--text2)">[수동태]</small>',
+ passage:'This song _____ by many people all over the world.',
+ opts:['loves','love','is loved','are loving'],ans:2},
+
+{s:'grammar',id:14,
+ text:'다음 빈칸에 들어갈 말로 가장 알맞은 것은?<br><small style="color:var(--text2)">[현재완료]</small>',
+ passage:'I _____ this book before, so I know the story well.',
+ opts:['read','reads','have read','am reading'],ans:2},
+
+{s:'grammar',id:15,
+ text:'다음 빈칸에 들어갈 말로 가장 알맞은 것은?<br><small style="color:var(--text2)">[to부정사]</small>',
+ passage:'She went to the library _____ some books for her project.',
+ opts:['borrow','borrowing','borrowed','to borrow'],ans:3},
+
+{s:'grammar',id:16,
+ text:'다음 빈칸에 들어갈 말로 가장 알맞은 것은?<br><small style="color:var(--text2)">[관계대명사]</small>',
+ passage:'I have a friend _____ can speak three languages.',
+ opts:['which','what','who','where'],ans:2},
+
+{s:'grammar',id:17,
+ text:'다음 빈칸에 들어갈 말로 가장 알맞은 것은?<br><small style="color:var(--text2)">[문장의 형식]</small>',
+ passage:'The movie made everyone _____ very sad.',
+ opts:['feel','to feel','felt','feeling'],ans:0},
+
+{s:'grammar',id:18,
+ text:'다음 중 어법상 올바른 문장을 고르시오.',
+ opts:[
+   'She have lived here for ten years.',
+   'The window was break by the wind.',
+   'He wants to become a doctor.',
+   'They seen the movie yesterday.'
+ ],ans:2},
+
+{s:'grammar',id:19,
+ text:'밑줄 친 부분 중 어법상 <u>틀린</u> 것은?',
+ passage:'This letter ①<strong>was written</strong> by my grandmother. She ②<strong>has sent</strong> letters to me every month since I was young. I always feel ③<strong>happy</strong> when I get them. Last week, she ④<strong>sended</strong> me a photo, too.',
+ opts:['①','②','③','④'],ans:3},
+
+/* ─── INFERENCE 20~25 ─── */
+{s:'inference',id:20,
+ text:'다음 글의 빈칸에 들어갈 말로 가장 알맞은 것은?',
+ passage:'Minho has not exercised at all this week. He has been very busy with homework. But his body feels heavy and his head hurts. He realizes that exercise is important not only for his body, but also for his _____.',
+ opts:['grades','money','mind','fashion'],ans:2},
+
+{s:'inference',id:21,
+ text:'다음 글을 읽고 알 수 있는 것으로 가장 알맞은 것은?',
+ passage:'Jiwon wants to join the school band. She can play the guitar, but she has never played in front of people. She is nervous, but she decides to try. "I may not be perfect," she thinks, "but I will do my best."',
+ opts:[
+   'Jiwon은 이미 밴드 오디션에 합격했다.',
+   'Jiwon은 피아노를 잘 친다.',
+   'Jiwon은 두려움이 있지만 용기 있게 도전하려 한다.',
+   'Jiwon은 밴드 활동에 관심이 없다.'
+ ],ans:2},
+
+{s:'inference',id:22,
+ text:'다음 글 다음에 이어질 내용으로 가장 알맞은 것은?',
+ passage:'Junho saved his allowance for two months to buy a new soccer ball. Today, he finally has enough money. He goes to the sports store and looks at all the different balls on the shelf. A salesperson walks up to him and says, "Can I help you?"',
+ opts:[
+   'Junho decides to save more money and leave the store.',
+   'Junho asks the salesperson about the prices and types of balls.',
+   'The salesperson closes the store early.',
+   'Junho buys a basketball instead.'
+ ],ans:1},
+
+{s:'inference',id:23,
+ text:'다음 글의 제목으로 가장 알맞은 것은?',
+ passage:'Dogs are great pets for many reasons. They are friendly and loyal. They love to play and can make you feel less lonely. Taking care of a dog also teaches you responsibility. You need to feed it, walk it, and take it to the doctor when it is sick.',
+ opts:[
+   'Why Dogs Are Difficult to Train',
+   'Dogs: The Perfect Pet and Teacher',
+   'How to Choose the Right Dog Food',
+   'The History of Dogs Around the World'
+ ],ans:1},
+
+{s:'inference',id:24,
+ text:'다음 글의 빈칸에 들어갈 말로 가장 알맞은 것은?',
+ passage:'When you visit another country, it is good to learn a few words of the local language. Even simple words like "hello" and "thank you" can make a big difference. People feel happy when you try to speak their language. It shows that you _____ their culture.',
+ opts:['ignore','forget','respect','copy'],ans:2},
+
+{s:'inference',id:25,
+ text:'다음 상황에서 친구에게 할 말로 가장 알맞은 것은?',
+ passage:'<em>상황: 친구가 수학 시험에서 낮은 점수를 받아 매우 속상해하고 있다. 너는 친구를 위로하고 다음에 더 잘할 수 있다고 격려하고 싶다.</em>',
+ opts:[
+   '"You should have studied harder for the test."',
+   '"Don\'t worry. You can do better next time!"',
+   '"I told you this would happen."',
+   '"Why didn\'t you ask me for help before?"'
+ ],ans:1}
+];
+
+const SMETA={
+  vocab:    {label:'어휘',ko:'어휘 (Vocabulary)',  color:'vocab',   total:5},
+  reading:  {label:'독해',ko:'독해 (Reading)',    color:'reading', total:7},
+  grammar:  {label:'어법',ko:'어법 (Grammar)',    color:'grammar', total:7},
+  inference:{label:'추론',ko:'추론 (Inference)',  color:'inference',total:6}
+};
+
+const FEEDBACK={
+  vocab:{
+    high:'어휘 능력이 우수합니다. 문맥 속 단어 의미 파악, 유의어·반의어 식별 모두 탁월합니다. 고등 수준의 어휘를 꾸준히 확장해 나가세요.',
+    mid:'기본 어휘는 갖추고 있으나, 문맥적 추론이 아직 부족합니다. 교과서 핵심 어휘를 예문과 함께 복습하고, 독해를 통한 어휘 노출을 늘리세요.',
+    low:'어휘 기초를 다져야 합니다. 중학 필수 어휘 목록을 정리하고, 매일 꾸준히 예문과 함께 암기하는 습관을 들이세요.'
+  },
+  reading:{
+    high:'독해 능력이 매우 우수합니다. 목적·요지·심경·빈칸 추론 등 다양한 유형을 안정적으로 해결하고 있습니다.',
+    mid:'기본 독해는 가능하지만, 글 전체 흐름과 세부 정보를 동시에 파악하는 훈련이 더 필요합니다. 다양한 유형의 지문을 읽으며 주제문 찾기 연습을 하세요.',
+    low:'독해 향상이 급선무입니다. 짧은 글부터 시작해 주제·요지를 요약하는 연습을 꾸준히 하고, 모르는 단어는 문맥으로 추측하는 전략도 익히세요.'
+  },
+  grammar:{
+    high:'어법 이해도가 높습니다. 수동태, 현재완료, to부정사, 관계대명사, 문장의 형식 등 핵심 문법을 정확히 적용하고 있습니다.',
+    mid:'기본 문법은 이해하고 있으나, 수동태와 현재완료 시제의 혼동, 관계대명사 선택 등에서 오류가 나타납니다. 오답 문항의 문법 규칙을 정리하고 유사 문제를 반복 연습하세요.',
+    low:'문법 기초 학습이 필요합니다. 수동태, 현재완료, to부정사, 관계대명사, 문장의 형식 등을 체계적으로 복습하고, 예문 중심으로 패턴을 익히세요.'
+  },
+  inference:{
+    high:'추론 능력이 뛰어납니다. 글쓴이의 의도, 문장 삽입 위치, 빈칸 의미 추론 등 고차원적 사고를 요하는 문항을 잘 풀고 있습니다.',
+    mid:'기본적인 추론은 가능하지만, 글의 맥락에서 함축된 의미를 도출하는 능력을 더 키워야 합니다. 글을 읽을 때 "왜?"를 스스로 질문하는 습관이 도움이 됩니다.',
+    low:'추론 능력 향상이 필요합니다. 글의 흐름을 파악하고 빠진 내용을 논리적으로 유추하는 연습을 집중적으로 해 보세요. 다양한 유형의 추론 문제를 풀어보는 것이 효과적입니다.'
+  }
+};
+
+const GRADES=[
+  {min:95,label:'최우수',sub:'탁월한 영어 실력'},
+  {min:85,label:'우수',sub:'목표 이상 달성'},
+  {min:70,label:'보통 이상',sub:'핵심 개념 이해'},
+  {min:55,label:'보통',sub:'일부 영역 보완 필요'},
+  {min:40,label:'기초 미흡',sub:'핵심 내용 복습 필요'},
+  {min:0, label:'학습 지원 필요',sub:'기초부터 체계적 재학습 권장'}
+];
+
+/* ═══════════════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════════════ */
+let student=null, answers={}, timer=null, timeLeft=TIME_SEC, submitted=false;
+let adminSortKey='date', adminSortDir=-1, adminSearch='';
+
+/* ═══════════════════════════════════════════════════
+   STORAGE
+═══════════════════════════════════════════════════ */
+function loadResults(){try{return JSON.parse(localStorage.getItem('yerim_eng_results')||'[]')}catch{return[]}}
+function saveResult(rec){
+  const all=loadResults().filter(r=>r.studentId!==rec.studentId);
+  all.push(rec);
+  localStorage.setItem('yerim_eng_results',JSON.stringify(all));
+}
+
+/* ═══════════════════════════════════════════════════
+   SCREEN
+═══════════════════════════════════════════════════ */
+function goScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+/* ═══════════════════════════════════════════════════
+   TAB VISIBILITY — 이탈 감지
+═══════════════════════════════════════════════════ */
+let violationFired=false;
+
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden && !submitted && student && document.getElementById('screen-test').classList.contains('active')){
+    if(!violationFired){
+      violationFired=true;
+      clearInterval(timer);
+      document.getElementById('viol-modal').classList.add('show');
+    }
+  }
+});
+
+function handleViolation(){
+  document.getElementById('viol-modal').classList.remove('show');
+  // 0점 처리
+  const now=new Date();
+  const rec={
+    studentId:student.id, name:student.name,
+    date:now.toISOString(),
+    totalPts:0, totalCorrect:0,
+    sections:{vocab:0,reading:0,grammar:0,inference:0},
+    answers:{}, violated:true
+  };
+  saveResult(rec);
+  submitted=true;
+  buildResult(rec);
+  goScreen('screen-result');
+}
+
+/* ═══════════════════════════════════════════════════
+   LOGIN
+═══════════════════════════════════════════════════ */
+function startTest(){
+  const idV=document.getElementById('inp-id').value.trim();
+  const nameV=document.getElementById('inp-name').value.trim();
+  const agreed=document.getElementById('agree-chk').checked;
+  let ok=true;
+
+  const show=(el,inp,show)=>{
+    document.getElementById(el).style.display=show?'block':'none';
+    document.getElementById(inp).classList.toggle('err',show);
+  };
+
+  if(!idV||!/^\d{5,}$/.test(idV)){show('err-id','inp-id',true);ok=false}
+  else show('err-id','inp-id',false);
+
+  if(!nameV||nameV.length<2){show('err-name','inp-name',true);ok=false}
+  else show('err-name','inp-name',false);
+
+  if(!agreed){alert('주의사항에 동의해야 시작할 수 있습니다.');return}
+  if(!ok)return;
+
+  student={id:idV,name:nameV};
+  answers={}; submitted=false; violationFired=false;
+  timeLeft=TIME_SEC;
+
+  buildTest();
+  goScreen('screen-test');
+  startTimer();
+}
+
+/* ═══════════════════════════════════════════════════
+   BUILD TEST
+═══════════════════════════════════════════════════ */
+function buildTest(){
+  document.getElementById('tb-student').textContent=`${student.id} · ${student.name}`;
+  const marks=['①','②','③','④'];
+  let html=''; let lastSec='';
+  let secCounts={vocab:0,reading:0,grammar:0,inference:0};
+
+  QUESTIONS.forEach((q,idx)=>{
+    if(q.s!==lastSec){
+      lastSec=q.s;
+      const m=SMETA[q.s];
+      const range=secRange(q.s);
+      html+=`<div class="section-break">
+        <span class="sec-chip ${m.color}">${m.ko}</span>
+        <div class="sec-line"></div>
+        <span class="sec-count">${range[0]}~${range[1]}번</span>
+      </div>`;
+    }
+    html+=`<div class="qcard" id="qc-${idx}">
+      <div class="qh">
+        <div class="qnum ${q.s}">${q.id}</div>
+        <div class="qtext">${q.text}</div>
+      </div>
+      ${q.passage?`<div class="qpassage">${q.passage}</div>`:''}
+      <div class="opts" id="opts-${idx}">
+        ${q.opts.map((o,oi)=>`
+          <div class="opt" id="opt-${idx}-${oi}" onclick="pick(${idx},${oi})">
+            <div class="opt-mark">${marks[oi]}</div>
+            <div class="opt-text">${o}</div>
+          </div>`).join('')}
+      </div>
+    </div>`;
+  });
+  document.getElementById('test-main').innerHTML=html;
+  updateProg();
+}
+
+function secRange(sec){
+  let start=1;
+  for(const k of ['vocab','reading','grammar','inference']){
+    if(k===sec) return [start, start+SMETA[k].total-1];
+    start+=SMETA[k].total;
+  }
+}
+
+function pick(qi,oi){
+  if(submitted)return;
+  const prev=answers[qi];
+  if(prev!==undefined) document.getElementById(`opt-${qi}-${prev}`).classList.remove('sel');
+  answers[qi]=oi;
+  document.getElementById(`opt-${qi}-${oi}`).classList.add('sel');
+  document.getElementById(`qc-${qi}`).classList.add('answered');
+  updateProg();
+}
+
+function updateProg(){
+  const c=Object.keys(answers).length;
+  document.getElementById('prog-fill').style.width=(c/TOTAL_Q*100)+'%';
+  document.getElementById('prog-text').textContent=`${c} / ${TOTAL_Q}`;
+  document.getElementById('sub-hint').textContent=
+    c===TOTAL_Q?'모든 문항 완료! 채점하기를 눌러주세요.':`${TOTAL_Q-c}문항 남았습니다.`;
+}
+
+/* ═══════════════════════════════════════════════════
+   TIMER
+═══════════════════════════════════════════════════ */
+function startTimer(){
+  clearInterval(timer);
+  renderTimer();
+  timer=setInterval(()=>{
+    timeLeft--;
+    renderTimer();
+    if(timeLeft<=0){clearInterval(timer);submitTest(true)}
+  },1000);
+}
+
+function renderTimer(){
+  const m=String(Math.floor(timeLeft/60)).padStart(2,'0');
+  const s=String(timeLeft%60).padStart(2,'0');
+  const el=document.getElementById('timer');
+  if(el){el.textContent=`${m}:${s}`;el.className='timer'+(timeLeft<=120?' warn':'')}
+}
+
+/* ═══════════════════════════════════════════════════
+   SUBMIT
+═══════════════════════════════════════════════════ */
+function submitTest(auto=false){
+  if(submitted)return;
+  const done=Object.keys(answers).length;
+  if(!auto && done<TOTAL_Q){
+    if(!confirm(`아직 ${TOTAL_Q-done}문항을 답하지 않았습니다. 채점하시겠습니까?`))return;
+  }
+  submitted=true;
+  clearInterval(timer);
+
+  const ss={vocab:0,reading:0,grammar:0,inference:0};
+  QUESTIONS.forEach((q,i)=>{ if(answers[i]===q.ans) ss[q.s]++; });
+  const total=Object.values(ss).reduce((a,b)=>a+b,0);
+
+  // 점수를 100점 만점으로 환산 (25문항 × 4점)
+  const pts=total*4;
+
+  const rec={
+    studentId:student.id, name:student.name,
+    date:new Date().toISOString(),
+    totalPts:pts, totalCorrect:total,
+    sections:ss, answers:{...answers}, violated:false
+  };
+  saveResult(rec);
+  buildResult(rec);
+  goScreen('screen-result');
+}
+
+/* ═══════════════════════════════════════════════════
+   RESULT
+═══════════════════════════════════════════════════ */
+function buildResult(rec){
+  const {studentId,name,date,totalPts,sections,violated}=rec;
+  const marks=['①','②','③','④'];
+  const grade=GRADES.find(g=>totalPts>=g.min);
+
+  document.getElementById('r-eyebrow').textContent=`${studentId} · ${name}`;
+  document.getElementById('r-headline').textContent=
+    violated?'부정행위 처리 결과':
+    totalPts>=80?`훌륭해요, ${name}!`:totalPts>=60?`잘했어요, ${name}!`:`${name}, 함께 성장해요!`;
+  document.getElementById('r-total').innerHTML=`${totalPts}<span>/ 100</span>`;
+  document.getElementById('r-grade').textContent=`${grade.label} — ${grade.sub}`;
+  document.getElementById('r-date').textContent=
+    new Date(date).toLocaleString('ko-KR',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});
+
+  if(violated){
+    document.getElementById('r-part-grid').innerHTML='<div style="grid-column:1/-1;padding:1rem;color:var(--red);font-weight:500;">부정행위(탭 이탈)가 감지되어 0점 처리되었습니다.</div>';
+    document.getElementById('r-bar').innerHTML='';
+    document.getElementById('r-fb').innerHTML='';
+    document.getElementById('r-review').innerHTML='';
+    return;
+  }
+
+  // Part grid
+  document.getElementById('r-part-grid').innerHTML=
+    Object.entries(sections).map(([sec,sc])=>`
+      <div class="part-card ${sec}">
+        <div class="part-name">${SMETA[sec].label}</div>
+        <div class="part-score">${sc}<span style="font-size:13px;opacity:.5">/${SMETA[sec].total}</span></div>
+        <div class="part-pct">${Math.round(sc/SMETA[sec].total*100)}%</div>
+      </div>`).join('');
+
+  // Bar
+  document.getElementById('r-bar').innerHTML=
+    Object.entries(sections).map(([sec,sc])=>`
+      <div class="brow">
+        <div class="blabel">${SMETA[sec].label}</div>
+        <div class="btrack"><div class="bfill ${sec}" style="width:${sc/SMETA[sec].total*100}%"></div></div>
+        <div class="bpct">${Math.round(sc/SMETA[sec].total*100)}%</div>
+      </div>`).join('');
+
+  // Feedback
+  const sorted=Object.entries(sections).sort((a,b)=>(b[1]/SMETA[b[0]].total)-(a[1]/SMETA[a[0]].total));
+  const best=sorted[0][0], worst=sorted[sorted.length-1][0];
+  document.getElementById('r-fb').innerHTML=
+    Object.entries(sections).map(([sec,sc])=>{
+      const pct=sc/SMETA[sec].total;
+      const level=pct>=.8?'high':pct>=.5?'mid':'low';
+      const isB=sec===best,isW=sec===worst;
+      const cls=isB?'strength':isW?'weakness':'neutral';
+      const tag=isB?'✦ 강점 파트':isW?'▲ 집중 보완':'참고';
+      return `<div class="fbcard ${cls}">
+        <div class="fb-tag">${SMETA[sec].ko} — ${tag}</div>
+        <div class="fb-text">${FEEDBACK[sec][level]}</div>
+      </div>`;
+    }).join('');
+
+  // Review
+  document.getElementById('r-review').innerHTML=
+    QUESTIONS.map((q,idx)=>{
+      const chosen=rec.answers[idx];
+      const ok=chosen===q.ans;
+      return `<div class="rev-item">
+        <div class="rev-head" onclick="toggleRev(${idx})">
+          <div class="rev-badge ${ok?'rev-ok':'rev-ng'}">${ok?'✓':'✗'}</div>
+          <div class="rev-qt">문${q.id}. ${q.text.replace(/<[^>]+>/g,'').slice(0,42)}…</div>
+          <div class="rev-arrow" id="ra-${idx}">▾</div>
+        </div>
+        <div class="rev-body" id="rb-${idx}">
+          ${q.passage?`<div class="qpassage" style="margin-bottom:9px">${q.passage}</div>`:''}
+          <div style="display:flex;flex-direction:column;gap:5px">
+            ${q.opts.map((o,oi)=>{
+              let cls='';
+              if(oi===q.ans) cls='correct';
+              else if(oi===chosen&&chosen!==q.ans) cls='wrong';
+              return `<div class="opt ${cls}" style="cursor:default">
+                <div class="opt-mark">${marks[oi]}</div>
+                <div class="opt-text">${o}${oi===q.ans?' <span style="color:#2E7D32;font-weight:600">(정답)</span>':''}${oi===chosen&&chosen!==q.ans?' <span style="color:var(--red)">(내 답)</span>':''}</div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+}
+
+function toggleRev(idx){
+  const b=document.getElementById(`rb-${idx}`);
+  const a=document.getElementById(`ra-${idx}`);
+  const open=b.classList.contains('open');
+  b.classList.toggle('open',!open);
+  a.classList.toggle('open',!open);
+}
+
+/* ═══════════════════════════════════════════════════
+   ADMIN LOGIN
+═══════════════════════════════════════════════════ */
+function goAdminLogin(){goScreen('screen-admin-login')}
+
+function checkAdminPw(){
+  const pw=document.getElementById('adm-pw').value;
+  if(pw===ADMIN_PW){
+    document.getElementById('err-adm').style.display='none';
+    document.getElementById('adm-pw').value='';
+    buildAdmin();
+    goScreen('screen-admin');
+  } else {
+    document.getElementById('err-adm').style.display='block';
+  }
+}
+
+/* ═══════════════════════════════════════════════════
+   ADMIN
+═══════════════════════════════════════════════════ */
+function buildAdmin(){
+  const all=loadResults();
+  const wrap=document.getElementById('adm-content');
+
+  if(all.length===0){
+    wrap.innerHTML=`<div class="empty-state">
+      <div class="empty-icon">📊</div>
+      <div class="empty-title">아직 응시 데이터가 없습니다</div>
+      <div class="empty-sub">학생이 테스트를 완료하면 여기에 결과가 표시됩니다.</div>
+    </div>`;
+    return;
+  }
+
+  const valid=all.filter(r=>!r.violated);
+  const avg=valid.length?Math.round(valid.reduce((s,r)=>s+r.totalPts,0)/valid.length):0;
+  const sAvg=sec=>valid.length?
+    (Math.round(valid.reduce((s,r)=>s+r.sections[sec],0)/valid.length*10)/10):0;
+
+  wrap.innerHTML=`
+    <div class="stat-row">
+      <div class="stat-card"><div class="stat-label">응시 인원</div><div class="stat-val">${all.length}</div><div class="stat-sub">명 (부정 ${all.filter(r=>r.violated).length}명 포함)</div></div>
+      <div class="stat-card"><div class="stat-label">평균 점수</div><div class="stat-val">${avg}</div><div class="stat-sub">/ 100점</div></div>
+      <div class="stat-card"><div class="stat-label">최고 점수</div><div class="stat-val">${all.length?Math.max(...all.map(r=>r.totalPts)):'-'}</div><div class="stat-sub">점</div></div>
+      <div class="stat-card"><div class="stat-label">최저 점수</div><div class="stat-val">${all.length?Math.min(...all.map(r=>r.totalPts)):'-'}</div><div class="stat-sub">점</div></div>
+      <div class="stat-card"><div class="stat-label">60점 미만</div><div class="stat-val">${all.filter(r=>r.totalPts<60).length}</div><div class="stat-sub">명 (지원 필요)</div></div>
+    </div>
+
+    <div class="admin-sec-title">파트별 학급 평균 (부정행위 제외)</div>
+    <div class="class-part-grid">
+      ${['vocab','reading','grammar','inference'].map(sec=>`
+        <div class="cp-card">
+          <div class="cp-name">${SMETA[sec].label}</div>
+          <div class="cp-avg">${sAvg(sec)}<span style="font-size:13px;opacity:.5">/${SMETA[sec].total}</span></div>
+          <div class="cp-sub">(${Math.round(sAvg(sec)/SMETA[sec].total*100)}%)</div>
+        </div>`).join('')}
+    </div>
+
+    <div class="admin-sec-title">학생별 결과 <span class="cnt-badge">${all.length}명</span></div>
+    <div class="filter-row">
+      <input class="filter-input" type="text" placeholder="학번 또는 이름 검색..." id="adm-search"
+        oninput="adminSearch=this.value;renderTable()" style="width:220px">
+      <button class="sort-btn ${adminSortKey==='date'?'active':''}" onclick="setSort('date')">최근순</button>
+      <button class="sort-btn ${adminSortKey==='totalPts'?'active':''}" onclick="setSort('totalPts')">점수순</button>
+      <button class="sort-btn ${adminSortKey==='studentId'?'active':''}" onclick="setSort('studentId')">학번순</button>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr>
+          <th>학번</th><th>이름</th><th>응시 일시</th>
+          <th>총점</th><th>어휘</th><th>독해</th><th>어법</th><th>추론</th>
+          <th>수준</th><th style="text-align:center">상세</th>
+        </tr></thead>
+        <tbody id="adm-tbody"></tbody>
+      </table>
+    </div>
+    <div class="detail-panel" id="det-panel"></div>
+  `;
+  renderTable();
+}
+
+function setSort(key){
+  if(adminSortKey===key) adminSortDir*=-1;
+  else{adminSortKey=key;adminSortDir=-1}
+  document.querySelectorAll('.sort-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  renderTable();
+}
+
+function renderTable(){
+  let all=loadResults();
+  const q=(adminSearch||'').toLowerCase();
+  if(q) all=all.filter(r=>r.studentId.includes(q)||r.name.includes(q));
+  all.sort((a,b)=>{
+    let va=adminSortKey==='date'?new Date(a.date):adminSortKey==='totalPts'?a.totalPts:a.studentId;
+    let vb=adminSortKey==='date'?new Date(b.date):adminSortKey==='totalPts'?b.totalPts:b.studentId;
+    return va<vb?adminSortDir:va>vb?-adminSortDir:0;
+  });
+  const tbody=document.getElementById('adm-tbody');
+  if(!tbody)return;
+  if(all.length===0){
+    tbody.innerHTML='<tr><td colspan="10" style="text-align:center;padding:2rem;color:var(--text2)">검색 결과가 없습니다.</td></tr>';
+    return;
+  }
+  tbody.innerHTML=all.map(r=>{
+    const g=GRADES.find(g=>r.totalPts>=g.min);
+    const cc=r.totalPts>=80?'chip-hi':r.totalPts>=60?'chip-mi':'chip-lo';
+    const dt=new Date(r.date).toLocaleString('ko-KR',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+    return `<tr${r.violated?' style="opacity:.6"':''}>
+      <td style="font-family:'JetBrains Mono',monospace;font-size:12px">${r.studentId}</td>
+      <td style="font-weight:500">${r.name}${r.violated?' <span style="color:var(--red);font-size:11px">[부정]</span>':''}</td>
+      <td style="font-size:12px;color:var(--text2)">${dt}</td>
+      <td><span class="chip ${cc}">${r.totalPts}점</span></td>
+      <td><span class="mini-s mv">${r.sections.vocab}</span></td>
+      <td><span class="mini-s mr">${r.sections.reading}</span></td>
+      <td><span class="mini-s mg">${r.sections.grammar}</span></td>
+      <td><span class="mini-s mi">${r.sections.inference}</span></td>
+      <td style="font-size:12px;color:var(--text2)">${g.label}</td>
+      <td style="text-align:center"><button class="sort-btn" style="font-size:11px;padding:4px 10px" onclick="showDetail('${r.studentId}')">상세</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function showDetail(sid){
+  const r=loadResults().find(x=>x.studentId===sid);
+  if(!r)return;
+  const panel=document.getElementById('det-panel');
+  panel.classList.add('open');
+  const grade=GRADES.find(g=>r.totalPts>=g.min);
+  const marks=['①','②','③','④'];
+
+  let fbLines=Object.entries(r.sections).map(([sec,sc])=>{
+    const pct=sc/SMETA[sec].total;
+    const level=pct>=.8?'high':pct>=.5?'mid':'low';
+    return `<p style="margin-bottom:.7rem"><strong style="color:var(--text)">[${SMETA[sec].ko}]</strong> ${FEEDBACK[sec][level]}</p>`;
+  }).join('');
+
+  panel.innerHTML=`
+    <div class="det-head">
+      <div class="det-av">${r.name[0]}</div>
+      <div>
+        <div class="det-name">${r.name}${r.violated?' (부정행위)':''}</div>
+        <div class="det-meta">학번 ${r.studentId} · ${new Date(r.date).toLocaleString('ko-KR')} 응시</div>
+      </div>
+      <button class="det-close" onclick="document.getElementById('det-panel').classList.remove('open')">닫기</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:1.1rem">
+      <div class="cp-card" style="background:var(--surface2)">
+        <div class="cp-name">총점</div>
+        <div class="cp-avg" style="font-size:26px">${r.totalPts}</div>
+        <div class="cp-sub">${grade.label}</div>
+      </div>
+      ${['vocab','reading','grammar','inference'].map(sec=>`
+        <div class="cp-card">
+          <div class="cp-name">${SMETA[sec].label}</div>
+          <div class="cp-avg">${r.sections[sec]}/${SMETA[sec].total}</div>
+          <div class="cp-sub">${Math.round(r.sections[sec]/SMETA[sec].total*100)}%</div>
+        </div>`).join('')}
+    </div>
+    ${r.violated?'<div style="padding:1rem;color:var(--red);font-weight:500;background:var(--red-light);border-radius:var(--r)">⚠ 탭 이탈(부정행위)이 감지되어 0점 처리되었습니다.</div>':
+    `<div style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text2);margin-bottom:7px">개별 피드백</div>
+    <div class="det-fb">${fbLines}</div>
+    <div style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text2);margin:1rem 0 7px">문항별 오답 현황</div>
+    <div style="display:flex;flex-wrap:wrap;gap:5px">
+      ${QUESTIONS.map((q,idx)=>{
+        const ok=r.answers[idx]===q.ans;
+        return `<span title="${q.id}번 ${ok?'정답':'오답'}"
+          style="width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;font-family:'JetBrains Mono',monospace;
+          background:${ok?'#EBF7EB':'var(--red-light)'};color:${ok?'#2E7D32':'var(--red)'}">${q.id}</span>`;
+      }).join('')}
+    </div>`}
+  `;
+  panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ═══════════════════════════════════════════════════
+   CSV
+═══════════════════════════════════════════════════ */
+function exportCSV(){
+  const all=loadResults();
+  if(!all.length){alert('저장된 결과가 없습니다.');return}
+  const hdr=['학번','이름','응시일시','총점(100)','어휘(5)','독해(7)','어법(7)','추론(6)','수준','부정행위'];
+  const rows=all.map(r=>{
+    const g=GRADES.find(g=>r.totalPts>=g.min);
+    return [r.studentId,r.name,new Date(r.date).toLocaleString('ko-KR'),
+      r.totalPts,r.sections.vocab,r.sections.reading,r.sections.grammar,r.sections.inference,
+      g.label,r.violated?'Y':'N'].join(',');
+  });
+  const csv='\uFEFF'+[hdr.join(','),...rows].join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download=`예림영어테스트_${new Date().toLocaleDateString('ko-KR').replace(/\. /g,'-').replace('.','')}.csv`;
+  a.click();
+}
+
+function clearAll(){
+  if(!confirm('모든 학생 데이터를 삭제하시겠습니까?'))return;
+  localStorage.removeItem('yerim_eng_results');
+  buildAdmin();
+}
+
+/* ═══════════════════════════════════════════════════
+   KEYBOARD SHORTCUTS
+═══════════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('inp-id').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('inp-name').focus()});
+  document.getElementById('inp-name').addEventListener('keydown',e=>{if(e.key==='Enter')startTest()});
+});
+</script>
+</body>
+</html>
